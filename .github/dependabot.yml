@@ -11,7 +11,7 @@ updates:
     # PHPUnit 12+ needs PHP 8.3+, but the plugin supports and tests older PHP.
     ignore:
       - dependency-name: "phpunit/phpunit"
-        update-types: ["version-update:semver-major"]
+        versions: [">= 11"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
