@@ -2,9 +2,9 @@
 Contributors: lwplugins
 Tags: site-manager, maintenance, ai, rest-api, abilities
 Requires at least: 6.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.6.2
+Stable tag: 1.6.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -157,6 +157,10 @@ Yes — and the WooCommerce coverage is comprehensive. Beyond product and order 
 3. Backup creation options
 
 == Changelog ==
+
+= 1.6.3 =
+* Update: Tested up to WordPress 7.2.
+* Update: Development dependencies updated for open security advisories (build tooling only; the plugin code and the admin build are unchanged).
 
 = 1.6.2 =
 * Change: The generic post meta abilities (set/delete post meta, the create/update post `meta` map, WooCommerce product and variation meta) refuse page-builder storage keys (Elementor, Bricks, Breakdance, Oxygen, Beaver Builder, WPBakery, Divi, Brizy, Kirki, Spectra, GenerateBlocks), so a page layout is only changed through the builder's own abilities. Reading these keys is still allowed, the error names the abilities to use instead, and the list can be adjusted with the `lw_site_manager_builder_meta_keys` filter.
