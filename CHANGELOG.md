@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.6.4] - 2026-12-11
+
+### Fixed
+- WordPress 7.2 registers the Content ability category itself; the plugin now uses that category instead of registering it again, so the "already registered" notice is gone from the debug log.
+
+### Changed
+- The bundled MCP Adapter is updated to 0.7. On WordPress 7.2 the MCP server now checks an ability's permissions with the same prepared input the ability runs with, so a number sent as text (for example an ID) is no longer refused before it is converted.
+
 ## [1.6.3] - 2026-12-09
 
 ### Changed

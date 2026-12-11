@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace LightweightPlugins\SiteManager\Skills;
 
+use LightweightPlugins\SiteManager\Abilities\CategoryRegistrar;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -31,12 +33,6 @@ final class Bootstrap {
 		if ( ! function_exists( 'wp_register_ability_category' ) ) {
 			return;
 		}
-		wp_register_ability_category(
-			'skill',
-			[
-				'label'       => __( 'Skills', 'lw-site-manager' ),
-				'description' => __( 'Load Site Manager skill playbooks.', 'lw-site-manager' ),
-			]
-		);
+		CategoryRegistrar::register( 'skill', __( 'Skills', 'lw-site-manager' ), __( 'Load Site Manager skill playbooks.', 'lw-site-manager' ) );
 	}
 }

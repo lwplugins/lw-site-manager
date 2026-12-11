@@ -1758,8 +1758,21 @@ if ( ! function_exists( 'wp_register_ability_category' ) ) {
      * @return bool True on success.
      */
     function wp_register_ability_category( string $slug, array $args = [] ): bool {
-        // No-op in tests.
+        // Records the slug, so tests can see what was registered.
+        $GLOBALS['lw_test_ability_categories'][ $slug ] = $args;
         return true;
+    }
+}
+
+if ( ! function_exists( 'wp_has_ability_category' ) ) {
+    /**
+     * Whether an ability category is registered.
+     *
+     * @param string $slug Ability category slug.
+     * @return bool
+     */
+    function wp_has_ability_category( string $slug ): bool {
+        return isset( $GLOBALS['lw_test_ability_categories'][ $slug ] );
     }
 }
 

@@ -4,7 +4,7 @@ Tags: site-manager, maintenance, ai, rest-api, abilities
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.6.3
+Stable tag: 1.6.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -157,6 +157,10 @@ Yes — and the WooCommerce coverage is comprehensive. Beyond product and order 
 3. Backup creation options
 
 == Changelog ==
+
+= 1.6.4 =
+* Fix: WordPress 7.2 registers the Content ability category itself; the plugin now uses that category instead of registering it again, so the "already registered" notice is gone from the debug log.
+* Update: The bundled MCP Adapter is updated to 0.7. On WordPress 7.2 the MCP server now checks an ability's permissions with the same prepared input the ability runs with, so a number sent as text (for example an ID) is no longer refused before it is converted.
 
 = 1.6.3 =
 * Update: Tested up to WordPress 7.2.

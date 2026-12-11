@@ -89,7 +89,7 @@ jobs:
       # so the built-in MCP server keeps working out of the box.
       - name: Bundle the MCP adapter into the release ZIP
         if: steps.check_release.outputs.exists == 'false'
-        run: composer require wordpress/mcp-adapter:^0.6 --update-no-dev --optimize-autoloader --no-interaction
+        run: composer require wordpress/mcp-adapter:^0.7 --update-no-dev --optimize-autoloader --no-interaction
 
       # The admin is a React app: build/ is committed (so Composer and git
       # installs work) and rebuilt here from admin-src/ so the ZIP always

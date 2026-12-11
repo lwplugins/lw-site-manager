@@ -3,7 +3,7 @@
  * Plugin Name: LW Site Manager
  * Plugin URI: https://github.com/lwplugins/lw-site-manager
  * Description: Lightweight site manager — full site maintenance via AI/REST using Abilities API.
- * Version: 1.6.3
+ * Version: 1.6.4
  * Requires at least: 6.9
  * Requires PHP: 8.2
  * Author: LW Plugins
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Plugin constants.
-define( 'LW_SITE_MANAGER_VERSION', '1.6.3' );
+define( 'LW_SITE_MANAGER_VERSION', '1.6.4' );
 define( 'LW_SITE_MANAGER_FILE', __FILE__ );
 define( 'LW_SITE_MANAGER_DIR', plugin_dir_path( __FILE__ ) );
 define( 'LW_SITE_MANAGER_URL', plugin_dir_url( __FILE__ ) );
@@ -149,103 +149,37 @@ final class Plugin {
 	 */
 	public function register_categories(): void {
 		// Maintenance category.
-		wp_register_ability_category(
-			'maintenance',
-			[
-				'label'       => __( 'Maintenance', 'lw-site-manager' ),
-				'description' => __( 'Site maintenance abilities including updates, backups, and optimization', 'lw-site-manager' ),
-			]
-		);
+		Abilities\CategoryRegistrar::register( 'maintenance', __( 'Maintenance', 'lw-site-manager' ), __( 'Site maintenance abilities including updates, backups, and optimization', 'lw-site-manager' ) );
 
 		// Diagnostics category.
-		wp_register_ability_category(
-			'diagnostics',
-			[
-				'label'       => __( 'Diagnostics', 'lw-site-manager' ),
-				'description' => __( 'Site health and diagnostic abilities', 'lw-site-manager' ),
-			]
-		);
+		Abilities\CategoryRegistrar::register( 'diagnostics', __( 'Diagnostics', 'lw-site-manager' ), __( 'Site health and diagnostic abilities', 'lw-site-manager' ) );
 
 		// Plugins category.
-		wp_register_ability_category(
-			'plugins',
-			[
-				'label'       => __( 'Plugins', 'lw-site-manager' ),
-				'description' => __( 'Plugin management abilities', 'lw-site-manager' ),
-			]
-		);
+		Abilities\CategoryRegistrar::register( 'plugins', __( 'Plugins', 'lw-site-manager' ), __( 'Plugin management abilities', 'lw-site-manager' ) );
 
 		// Themes category.
-		wp_register_ability_category(
-			'themes',
-			[
-				'label'       => __( 'Themes', 'lw-site-manager' ),
-				'description' => __( 'Theme management abilities', 'lw-site-manager' ),
-			]
-		);
+		Abilities\CategoryRegistrar::register( 'themes', __( 'Themes', 'lw-site-manager' ), __( 'Theme management abilities', 'lw-site-manager' ) );
 
 		// Users category.
-		wp_register_ability_category(
-			'users',
-			[
-				'label'       => __( 'Users', 'lw-site-manager' ),
-				'description' => __( 'User management abilities', 'lw-site-manager' ),
-			]
-		);
+		Abilities\CategoryRegistrar::register( 'users', __( 'Users', 'lw-site-manager' ), __( 'User management abilities', 'lw-site-manager' ) );
 
 		// Comments category.
-		wp_register_ability_category(
-			'comments',
-			[
-				'label'       => __( 'Comments', 'lw-site-manager' ),
-				'description' => __( 'Comment management abilities', 'lw-site-manager' ),
-			]
-		);
+		Abilities\CategoryRegistrar::register( 'comments', __( 'Comments', 'lw-site-manager' ), __( 'Comment management abilities', 'lw-site-manager' ) );
 
-		// Content category.
-		wp_register_ability_category(
-			'content',
-			[
-				'label'       => __( 'Content', 'lw-site-manager' ),
-				'description' => __( 'Posts and pages management abilities', 'lw-site-manager' ),
-			]
-		);
+		// Content category (WordPress 7.2+ core registers it; theirs is kept).
+		Abilities\CategoryRegistrar::register( 'content', __( 'Content', 'lw-site-manager' ), __( 'Posts and pages management abilities', 'lw-site-manager' ) );
 
 		// Media category.
-		wp_register_ability_category(
-			'media',
-			[
-				'label'       => __( 'Media', 'lw-site-manager' ),
-				'description' => __( 'Media library management abilities', 'lw-site-manager' ),
-			]
-		);
+		Abilities\CategoryRegistrar::register( 'media', __( 'Media', 'lw-site-manager' ), __( 'Media library management abilities', 'lw-site-manager' ) );
 
 		// Taxonomy category.
-		wp_register_ability_category(
-			'taxonomy',
-			[
-				'label'       => __( 'Taxonomy', 'lw-site-manager' ),
-				'description' => __( 'Category and tag management abilities', 'lw-site-manager' ),
-			]
-		);
+		Abilities\CategoryRegistrar::register( 'taxonomy', __( 'Taxonomy', 'lw-site-manager' ), __( 'Category and tag management abilities', 'lw-site-manager' ) );
 
 		// Meta category.
-		wp_register_ability_category(
-			'meta',
-			[
-				'label'       => __( 'Meta', 'lw-site-manager' ),
-				'description' => __( 'Post, user, and term meta management abilities', 'lw-site-manager' ),
-			]
-		);
+		Abilities\CategoryRegistrar::register( 'meta', __( 'Meta', 'lw-site-manager' ), __( 'Post, user, and term meta management abilities', 'lw-site-manager' ) );
 
 		// Settings category.
-		wp_register_ability_category(
-			'settings',
-			[
-				'label'       => __( 'Settings', 'lw-site-manager' ),
-				'description' => __( 'WordPress settings management abilities', 'lw-site-manager' ),
-			]
-		);
+		Abilities\CategoryRegistrar::register( 'settings', __( 'Settings', 'lw-site-manager' ), __( 'WordPress settings management abilities', 'lw-site-manager' ) );
 
 		// WooCommerce categories (only if WooCommerce is active).
 		if ( class_exists( 'WooCommerce' ) || class_exists( '\WooCommerce' ) || in_array( 'woocommerce/woocommerce.php', (array) get_option( 'active_plugins', [] ), true ) ) {
@@ -264,61 +198,19 @@ final class Plugin {
 	 * @return void
 	 */
 	private function register_woocommerce_categories(): void {
-		wp_register_ability_category(
-			'wc-products',
-			[
-				'label'       => __( 'WooCommerce Products', 'lw-site-manager' ),
-				'description' => __( 'WooCommerce product management abilities', 'lw-site-manager' ),
-			]
-		);
+		Abilities\CategoryRegistrar::register( 'wc-products', __( 'WooCommerce Products', 'lw-site-manager' ), __( 'WooCommerce product management abilities', 'lw-site-manager' ) );
 
-		wp_register_ability_category(
-			'wc-orders',
-			[
-				'label'       => __( 'WooCommerce Orders', 'lw-site-manager' ),
-				'description' => __( 'WooCommerce order management abilities', 'lw-site-manager' ),
-			]
-		);
+		Abilities\CategoryRegistrar::register( 'wc-orders', __( 'WooCommerce Orders', 'lw-site-manager' ), __( 'WooCommerce order management abilities', 'lw-site-manager' ) );
 
-		wp_register_ability_category(
-			'wc-customers',
-			[
-				'label'       => __( 'WooCommerce Customers', 'lw-site-manager' ),
-				'description' => __( 'WooCommerce customer management abilities', 'lw-site-manager' ),
-			]
-		);
+		Abilities\CategoryRegistrar::register( 'wc-customers', __( 'WooCommerce Customers', 'lw-site-manager' ), __( 'WooCommerce customer management abilities', 'lw-site-manager' ) );
 
-		wp_register_ability_category(
-			'wc-coupons',
-			[
-				'label'       => __( 'WooCommerce Coupons', 'lw-site-manager' ),
-				'description' => __( 'WooCommerce coupon management abilities', 'lw-site-manager' ),
-			]
-		);
+		Abilities\CategoryRegistrar::register( 'wc-coupons', __( 'WooCommerce Coupons', 'lw-site-manager' ), __( 'WooCommerce coupon management abilities', 'lw-site-manager' ) );
 
-		wp_register_ability_category(
-			'wc-settings',
-			[
-				'label'       => __( 'WooCommerce Settings', 'lw-site-manager' ),
-				'description' => __( 'WooCommerce settings management abilities', 'lw-site-manager' ),
-			]
-		);
+		Abilities\CategoryRegistrar::register( 'wc-settings', __( 'WooCommerce Settings', 'lw-site-manager' ), __( 'WooCommerce settings management abilities', 'lw-site-manager' ) );
 
-		wp_register_ability_category(
-			'wc-reports',
-			[
-				'label'       => __( 'WooCommerce Reports', 'lw-site-manager' ),
-				'description' => __( 'WooCommerce reports and analytics abilities', 'lw-site-manager' ),
-			]
-		);
+		Abilities\CategoryRegistrar::register( 'wc-reports', __( 'WooCommerce Reports', 'lw-site-manager' ), __( 'WooCommerce reports and analytics abilities', 'lw-site-manager' ) );
 
-		wp_register_ability_category(
-			'wc-attributes',
-			[
-				'label'       => __( 'WooCommerce Attributes', 'lw-site-manager' ),
-				'description' => __( 'Global attributes, attribute terms, product-attribute bindings, and variations', 'lw-site-manager' ),
-			]
-		);
+		Abilities\CategoryRegistrar::register( 'wc-attributes', __( 'WooCommerce Attributes', 'lw-site-manager' ), __( 'Global attributes, attribute terms, product-attribute bindings, and variations', 'lw-site-manager' ) );
 	}
 
 	/**
